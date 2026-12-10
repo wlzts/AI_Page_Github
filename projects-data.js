@@ -1,6 +1,18 @@
 /* 由 V8 在线管理员后台发布。AI_Page 首页与可玩简历共享此数据。 */
 window.AIProjects = [
   {
+    "id": "luoxiaohei",
+    "title": "罗小黑战记 · 风之旅",
+    "description": "单文件 Three.js 滚动叙事：小黑沿着公路一路奔跑，无限、风息、阿根、玄离等角色原画立绘依次入画，结尾是点阵字「罗小黑战记」。带自动播放与《晚安喵》背景音乐。",
+    "category": "视觉",
+    "date": "2026.12.10",
+    "path": "luoxiaohei",
+    "accent": "#2b5bd7",
+    "keywords": "罗小黑 罗小黑战记 风之旅 three.js 滚动叙事 立绘 点阵字 视觉 自动播放",
+    "externalUrl": "",
+    "visible": true
+  },
+  {
     "id": "screen-room",
     "title": "私人电影馆",
     "description": "一卷胶片绕成会转的影球，摊开是一面能拖动的玻璃片墙，收着豆瓣评分最高的一百部电影，可以搜索、筛选、加入待看片单。",
