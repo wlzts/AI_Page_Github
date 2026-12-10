@@ -789,6 +789,9 @@ function createWall({ canvas, host, films, onOpen, onEntered, onReturned, onStag
   function spinning() {
     return intro && progress >= 0.24 && progress <= 0.835 && target <= 0.84 && (autoplay || progress >= 0.834) && !reduced.matches && !paused;
   }
+  function settledSpin() {
+    return intro && progress >= 0.836 && target <= 0.84 && !reduced.matches && !paused;
+  }
   function finishIntro() {
     intro = false;
     progress = target = 1;
@@ -921,6 +924,7 @@ function createWall({ canvas, host, films, onOpen, onEntered, onReturned, onStag
     last = t;
     if (intro) {
       if (spinning() && t > spinHold) spin += dt * 0.145;
+      else if (settledSpin() && t > spinHold) spin += dt * 0.075;
       if (autoplay) progress = Math.min(target, progress + dt * rate(progress));
       else progress += (target - progress) * (1 - Math.exp(-7 * dt));
       if (target === 1 && (reduced.matches || progress > 0.997)) finishIntro();
@@ -952,7 +956,7 @@ function createWall({ canvas, host, films, onOpen, onEntered, onReturned, onStag
     const moving = layout(dt);
     const tilting = tilt(dt);
     renderer.render(scene, camera);
-    if (intro && (spinning() || Math.abs(target - progress) > 2e-4) || tilting || moving || !drag && Math.abs(vx) + Math.abs(vy) > 3e-3 || wx || wy) wake();
+    if (intro && (spinning() || settledSpin() || Math.abs(target - progress) > 2e-4) || tilting || moving || spinV || pitchV || !drag && Math.abs(vx) + Math.abs(vy) > 3e-3 || wx || wy) wake();
   }
   function wake() {
     if (!raf && enabled && !disposed && !document.hidden) raf = requestAnimationFrame(frame);
@@ -1197,6 +1201,7 @@ function createWall({ canvas, host, films, onOpen, onEntered, onReturned, onStag
     },
     togglePause() {
       paused = !paused;
+      stageText = "";
       wake();
     },
     skip() {
