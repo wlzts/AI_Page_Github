@@ -1,6 +1,18 @@
 /* 由 V8 在线管理员后台发布。AI_Page 首页与可玩简历共享此数据。 */
 window.AIProjects = [
   {
+    "id": "screen-room",
+    "title": "私人电影馆",
+    "description": "一卷胶片绕成会转的影球，摊开是一面能拖动的玻璃片墙，收着豆瓣评分最高的一百部电影，可以搜索、筛选、加入待看片单。",
+    "category": "视觉",
+    "date": "2026.12.10",
+    "path": "screen-room",
+    "accent": "#a85723",
+    "keywords": "电影 豆瓣 片库 片墙 球体 three.js 视觉 私人影院",
+    "externalUrl": "",
+    "visible": true
+  },
+  {
     "id": "water-tracker",
     "title": "打水时间簿",
     "description": "所有设备共享同一份打水记录，实时查看距离上次打水已经过去多久，并保留完整历史间隔。",

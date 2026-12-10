@@ -2,6 +2,7 @@
 window.AIPageLayout = {
   "version": 10,
   "order": [
+    "screen-room",
     "water-tracker",
     "Lyrictype Project",
     "wash-hair",
@@ -40,6 +41,16 @@ window.AIPageLayout = {
     "cardPadding": 22
   },
   "cards": {
+    "screen-room": {
+      "desktop": {
+        "colSpan": 3,
+        "rowSpan": 2
+      },
+      "tablet": {
+        "colSpan": 3,
+        "rowSpan": 2
+      }
+    },
     "water-tracker": {
       "desktop": {
         "colSpan": 3,
