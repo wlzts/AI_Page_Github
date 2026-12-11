@@ -182,8 +182,14 @@ html[data-tone=light] .hud,html[data-tone=light] .brand,html[data-tone=light] .e
 html[data-tone=light] #bg-editor input.hex{background:#fff;color:#1b1512;border-color:var(--hair-soft)}
 
 /* ===== 角色图鉴墙 ===== */
-#gallery-link{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit}
-#gallery-link:hover{opacity:.6}
+.top-right{display:flex;align-items:center;gap:16px;pointer-events:auto}
+#gallery-link{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font:inherit;font-size:11px;letter-spacing:.1em;color:var(--paper);background:transparent;border:1px solid var(--hair-soft);border-radius:999px;transition:border-color .25s,background .25s,color .25s,transform .25s}
+#gallery-link svg{width:11px;height:11px;opacity:.75;flex:none}
+#gallery-link i{font-style:normal;font-size:9px;letter-spacing:0;padding:0 5px;border-radius:999px;background:var(--hair);color:var(--paper)}
+#gallery-link:hover{border-color:#f4a259;color:#f7c79b;transform:translateY(-1px)}
+#gallery-link:hover svg{opacity:1}
+html[data-tone=light] #gallery-link:hover{color:#b25f17;border-color:#c46a1f}
+@media(max-width:900px){#gallery-link{padding:5px 10px;font-size:10px;letter-spacing:.1em}#gallery-link i{display:none}}
 #gallery{position:fixed;inset:0;z-index:60;display:none}
 #gallery.open{display:block}
 #gallery .g-backdrop{position:absolute;inset:0;background:rgba(10,9,8,.78);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
@@ -218,7 +224,7 @@ html[data-tone=light] #bg-editor input.hex{background:#fff;color:#1b1512;border-
 #gallery .g-intro{margin:5px 0 0;font-size:11px;line-height:1.65;color:rgba(255,255,255,.46);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #gallery .g-card[data-tag="设定稿"],#gallery .g-card[data-tag="插画"]{grid-column:span 2}
 #gallery .g-card[data-tag="设定稿"] .g-shot,#gallery .g-card[data-tag="插画"] .g-shot{aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 0%,#efe9db,#dcd2c0)}
-#gallery .g-card[data-tag="设定稿"][data-ar=p] .g-shot{aspect-ratio:3/4}
+#gallery .g-card[data-tag="设定稿"][data-ar=p] .g-shot,#gallery .g-card[data-tag="插画"][data-ar=p] .g-shot{aspect-ratio:3/4}
 #gallery .g-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,32px) clamp(24px,3vh,36px)}
 #gallery .g-row{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
 #gallery .g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
