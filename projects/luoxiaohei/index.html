@@ -187,33 +187,66 @@ html[data-tone=light] #bg-editor input.hex{background:#fff;color:#1b1512;border-
 #gallery{position:fixed;inset:0;z-index:60;display:none}
 #gallery.open{display:block}
 #gallery .g-backdrop{position:absolute;inset:0;background:rgba(10,9,8,.78);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
-#gallery .g-panel{position:absolute;inset:clamp(10px,3vh,42px) clamp(10px,3vw,56px);background:rgba(16,14,12,.94);border:1px solid rgba(255,255,255,.14);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55)}
-#gallery .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,32px) 12px}
+#gallery .g-panel{position:absolute;inset:clamp(10px,3vh,42px) clamp(10px,3vw,56px);background:rgba(16,14,12,.95);border:1px solid rgba(255,255,255,.14);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+#gallery .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vw,28px) clamp(16px,2.4vw,32px) 10px}
 #gallery .g-kicker{margin:0;font:200 10px PlexMono,Menlo,monospace;letter-spacing:.34em;color:rgba(255,255,255,.4)}
 #gallery h2{margin:6px 0 4px;font-size:clamp(20px,2.2vw,28px);font-weight:300;letter-spacing:.06em;color:#fffaf1}
 #gallery .g-sub{margin:0;font-size:12px;color:rgba(255,255,255,.46);letter-spacing:.08em}
+#gallery .g-tabs{display:flex;gap:6px;margin-top:14px}
+#gallery .g-tab{font:inherit;font-size:12px;letter-spacing:.14em;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.55);cursor:pointer;transition:.2s}
+#gallery .g-tab:hover{color:#fffaf1;border-color:rgba(255,255,255,.4)}
+#gallery .g-tab.on{background:#f4a259;border-color:#f4a259;color:#1b1512}
 #gallery .g-close{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fffaf1;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
 #gallery .g-close svg{width:14px;height:14px}
 #gallery .g-close:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);transform:rotate(90deg)}
-#gallery .g-grid{flex:1;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(10px,1.2vw,18px);padding:8px clamp(16px,2.4vw,32px) clamp(20px,3vh,34px)}
-#gallery .g-card{margin:0;display:flex;flex-direction:column;gap:8px}
-#gallery .g-shot{position:relative;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(170deg,#f7f3ea,#e9e2d4);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
-#gallery .g-shot img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#gallery .g-filters{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(16px,2.4vw,32px) 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+#gallery .g-chip{font:inherit;font-size:12px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:rgba(255,255,255,.62);cursor:pointer;transition:.18s}
+#gallery .g-chip i{font-style:normal;font-size:10px;opacity:.55}
+#gallery .g-chip:hover{color:#fffaf1;border-color:rgba(255,255,255,.36)}
+#gallery .g-chip.on{background:rgba(244,162,89,.16);border-color:rgba(244,162,89,.62);color:#f4c79b}
+#gallery .g-body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#gallery .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:clamp(12px,1.4vw,20px);padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,32px) clamp(24px,3vh,36px);align-items:start}
+#gallery .g-card{margin:0;display:flex;flex-direction:column;gap:9px;min-width:0}
+#gallery .g-shot{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(120% 90% at 50% 0%,#fbf7ee,#e7dfd0);overflow:hidden;cursor:zoom-in}
+#gallery .g-shot img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 #gallery .g-card:hover .g-shot img{transform:scale(1.05)}
-#gallery .g-card figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px;letter-spacing:.04em;color:#fffaf1}
-#gallery .g-card figcaption b{font-weight:400}
-#gallery .g-card figcaption span{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.1em;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:1px 7px;white-space:nowrap}
-#gallery .g-card[data-tag=设定稿]{grid-column:span 2}
-#gallery .g-card[data-tag=设定稿] .g-shot{aspect-ratio:3/2;background:linear-gradient(170deg,#efe9db,#ded5c4)}
-@media(max-width:720px){#gallery .g-card[data-tag=设定稿]{grid-column:span 2}#gallery .g-card[data-tag=设定稿] .g-shot{aspect-ratio:4/3}}
+#gallery .g-zoom{position:absolute;right:8px;bottom:8px;font-size:10px;letter-spacing:.1em;padding:2px 8px;border-radius:999px;background:rgba(20,16,12,.55);color:#fffaf1;opacity:0;transition:opacity .25s}
+#gallery .g-card:hover .g-zoom{opacity:1}
+#gallery .g-name{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px;letter-spacing:.04em;color:#fffaf1}
+#gallery .g-name b{font-weight:400}
+#gallery .g-pill{font-size:9px;letter-spacing:.12em;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:1px 7px;white-space:nowrap;flex:none}
+#gallery .g-intro{margin:5px 0 0;font-size:11px;line-height:1.65;color:rgba(255,255,255,.46);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#gallery .g-card[data-tag="设定稿"],#gallery .g-card[data-tag="插画"]{grid-column:span 2}
+#gallery .g-card[data-tag="设定稿"] .g-shot,#gallery .g-card[data-tag="插画"] .g-shot{aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 0%,#efe9db,#dcd2c0)}
+#gallery .g-card[data-tag="设定稿"][data-ar=p] .g-shot{aspect-ratio:3/4}
+#gallery .g-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:clamp(14px,2vw,22px) clamp(16px,2.4vw,32px) clamp(24px,3vh,36px)}
+#gallery .g-row{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+#gallery .g-row-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#gallery .g-row-h b{font-weight:400;font-size:13px;color:#fffaf1;letter-spacing:.04em}
+#gallery .g-row p{margin:6px 0 0;font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.46)}
+#gallery .g-lightbox{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(8,7,6,.86);backdrop-filter:blur(6px);z-index:5}
+#gallery .g-lb-card{position:relative;max-width:min(760px,92%);max-height:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
+#gallery .g-lb-card img{max-width:100%;max-height:min(70vh,640px);object-fit:contain;border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,#fbf7ee,#e7dfd0);padding:14px}
+#gallery .g-lb-txt{text-align:center;max-width:52ch}
+#gallery .g-lb-txt b{font-weight:400;font-size:15px;letter-spacing:.08em;color:#fffaf1}
+#gallery .g-lb-txt p{margin:6px 0 0;font-size:12px;line-height:1.75;color:rgba(255,255,255,.6)}
+#gallery .g-lb-x{position:absolute;top:-6px;right:-6px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(20,16,12,.8);color:#fffaf1;font-size:18px;line-height:1;cursor:pointer}
 html.gallery-open{overflow:hidden}
-html[data-tone=light] #gallery .g-panel{background:rgba(250,247,240,.97);border-color:rgba(27,21,18,.16)}
-html[data-tone=light] #gallery h2,html[data-tone=light] #gallery .g-card figcaption{color:#1b1512}
-html[data-tone=light] #gallery .g-kicker,html[data-tone=light] #gallery .g-sub{color:rgba(27,21,18,.5)}
+html[data-tone=light] #gallery .g-panel{background:rgba(250,247,240,.98);border-color:rgba(27,21,18,.16)}
+html[data-tone=light] #gallery h2,html[data-tone=light] #gallery .g-card figcaption,html[data-tone=light] #gallery .g-name,html[data-tone=light] #gallery .g-row-h b,html[data-tone=light] #gallery .g-lb-txt b{color:#1b1512}
+html[data-tone=light] #gallery .g-kicker,html[data-tone=light] #gallery .g-sub,html[data-tone=light] #gallery .g-intro,html[data-tone=light] #gallery .g-row p,html[data-tone=light] #gallery .g-lb-txt p{color:rgba(27,21,18,.56)}
 html[data-tone=light] #gallery .g-close{color:#1b1512;border-color:rgba(27,21,18,.2)}
-html[data-tone=light] #gallery .g-backdrop{background:rgba(250,247,240,.8)}
-html[data-tone=light] #gallery .g-card figcaption span{color:rgba(27,21,18,.5);border-color:rgba(27,21,18,.18)}
-@media(max-width:720px){#gallery .g-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}#gallery .g-panel{inset:8px;border-radius:18px}}
+html[data-tone=light] #gallery .g-tab{color:rgba(27,21,18,.6);border-color:rgba(27,21,18,.18)}
+html[data-tone=light] #gallery .g-tab.on{color:#fffaf1;background:#c46a1f;border-color:#c46a1f}
+html[data-tone=light] #gallery .g-chip{color:rgba(27,21,18,.62);border-color:rgba(27,21,18,.16);background:rgba(27,21,18,.02)}
+html[data-tone=light] #gallery .g-chip.on{background:rgba(196,106,31,.14);border-color:rgba(196,106,31,.55);color:#8a4413}
+html[data-tone=light] #gallery .g-filters{border-color:rgba(27,21,18,.1)}
+html[data-tone=light] #gallery .g-pill{color:rgba(27,21,18,.46);border-color:rgba(27,21,18,.16)}
+html[data-tone=light] #gallery .g-row{border-color:rgba(27,21,18,.1);background:rgba(27,21,18,.02)}
+html[data-tone=light] #gallery .g-backdrop{background:rgba(250,247,240,.82)}
+html[data-tone=light] #gallery .g-lightbox{background:rgba(250,247,240,.92)}
+html[data-tone=light] #gallery .g-lb-x{background:rgba(250,247,240,.9);color:#1b1512;border-color:rgba(27,21,18,.24)}
+@media(max-width:720px){#gallery .g-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}#gallery .g-panel{inset:8px;border-radius:18px}#gallery .g-intro{-webkit-line-clamp:2}#gallery .g-card[data-tag="设定稿"],#gallery .g-card[data-tag="插画"]{grid-column:span 2}#gallery .g-card[data-tag="设定稿"] .g-shot,#gallery .g-card[data-tag="插画"] .g-shot{aspect-ratio:4/3}#gallery .g-roster{grid-template-columns:1fr}}
 </style>
 <link rel="preload" href="./flow-globe.svg" as="image"/>
 </head>
