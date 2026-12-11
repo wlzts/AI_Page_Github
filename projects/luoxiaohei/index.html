@@ -1,21 +1,14 @@
 <!DOCTYPE html><html lang="zh-CN" data-theme="dark-orange"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>罗小黑战记 · 风之旅 | 滚动叙事</title>
-<meta name="description" content="罗小黑沿公路奔跑的 Three.js 滚动叙事：无限、风息、阿根、玄离等角色原画立绘依次入画，结尾是「罗小黑战记」点阵字。支持自动播放与《晚安喵》背景音乐。"/>
-<meta name="theme-color" content="#2b5bd7"/>
-<meta property="og:type" content="website"/>
-<meta property="og:title" content="罗小黑战记 · 风之旅"/>
-<meta property="og:description" content="滚动一下，陪小黑把这条路跑完：角色原画立绘接力入画，结尾是点阵字标题。"/>
-<meta property="og:image" content="./assets/cat-intro.webp"/>
-<meta name="twitter:card" content="summary_large_image"/>
+<title>罗小黑 / 风之旅</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Crect width=&#39;16&#39; height=&#39;16&#39; fill=&#39;%230a0a0a&#39;/%3E%3Cpath d=&#39;M8 3v10M3 8h10&#39; stroke=&#39;%23ffffff&#39; stroke-width=&#39;1.6&#39;/%3E%3C/svg%3E"/>
 <script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <style>
-@font-face{font-family:Tasa;src:url('./assets/fonts/Anton-400.otf') format('opentype');font-display:swap}
-@font-face{font-family:Anton;src:url('./assets/fonts/PlexMono-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:PlexMono;src:url('./assets/fonts/PlexMono-200.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap}
-@font-face{font-family:PlexMono;src:url('./assets/fonts/font-300.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Tasa;src:url('assets/2b03c5bc17.otf') format('opentype');font-display:swap}
+@font-face{font-family:Anton;src:url('assets/fa1951d94d.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:PlexMono;src:url('assets/47aad479ca.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:PlexMono;src:url('assets/6e8efdedd4.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#2260d9;
@@ -185,18 +178,8 @@ html[data-tone=light] .hud{text-shadow:0 1px 0 rgba(255,255,255,.55)}
 html[data-tone=light] .cover-slider,html[data-tone=light] .gauge-track{background:var(--hair-soft)}
 </style>
 <link rel="preload" href="./flow-globe.svg" as="image"/>
-<link rel="preload" href="./assets/app.js" as="script"/><link rel="preload" href="./assets/cat-intro.webp" as="image"/><script>(function(){var r=document.documentElement;
-function lum(v){v=(v||'').trim();var m;if(m=v.match(/^#?([0-9a-f]{6})$/i)){var n=parseInt(m[1],16);var a=[n>>16&255,n>>8&255,n&255];}
-else if(m=v.match(/rgba?\((\d+)[^\d]+(\d+)[^\d]+(\d+)/)){a=[+m[1],+m[2],+m[3]];}else return null;
-var c=a.map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
-function upd(){var L=lum(getComputedStyle(r).getPropertyValue('--ink'));if(L==null)return;r.dataset.tone=L>0.32?'light':'dark';}
-upd();new MutationObserver(upd).observe(r,{attributes:true,attributeFilter:['style','data-theme']});
-var TINT={'Cheetah_Cover_Title':1,'Wordmark_Subtitle':1,'Wordmark_Fill':0};function paint(light){var r=window.__replica;if(!r||!r.scene)return;
-r.scene.traverse(function(o){if(TINT[o.name]&&o.material&&o.material.color){o.material.color.set(light?0x1b1512:0xffffff);}});}
-function apply(){upd();paint(r.dataset.tone==='light');}
-apply();new MutationObserver(apply).observe(r,{attributes:true,attributeFilter:['style','data-theme']});
-[0,250,900,2000,4000].forEach(function(t){setTimeout(apply,t)});})();</script></head>
-<body><div id="boot"><div class="b-ring"></div><div class="b-txt">正在加载原画…</div></div><style>#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#2b5bd7;color:#fffaf1;font:300 13px/1 "PingFang SC",system-ui,sans-serif;letter-spacing:.18em;transition:opacity .6s ease;}#boot.done{opacity:0;pointer-events:none}.b-ring{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,250,241,.28);border-top-color:#fffaf1;animation:bs .9s linear infinite}@keyframes bs{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.b-ring{animation:none}}</style><script>(function(){var d=document,b=document.getElementById("boot");function off(){if(!b)return;b.classList.add("done");setTimeout(function(){b&&b.parentNode&&b.parentNode.removeChild(b)},700)}if(d.readyState==="complete")off();else window.addEventListener("load",off);setTimeout(off,9000)})();</script>
+</head>
+<body>
 <div id="loading" role="status">罗小黑 · 加载中</div>
 <div id="stage" role="img" aria-label="一只线框黑猫穿过透视卡片奔跑。向下滚动探索。"></div>
 <div class="scroll-space" aria-hidden="true"></div>
@@ -210,7 +193,7 @@ apply();new MutationObserver(apply).observe(r,{attributes:true,attributeFilter:[
  <div class="edge-gauge" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1"><path d="m14 2 4 8 8 4-8 4-4 8-4-8-8-4 8-4 4-8Z"></path><circle cx="14" cy="14" r="3"></circle></svg><div class="gauge-track"><span class="gauge-dot"></span></div><span class="gauge-text">本能 / 正在移动</span><span class="gauge-line"></span></div>
  <div class="bottom"><button class="scroll-cue" id="journey-next" aria-label="向下探索场景"><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 1v11M2 8l5 5 5-5"></path></svg><span>向下滚动探索</span></button><div class="bottom-actions"><button id="restart-link" aria-label="回到开头"><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 7A5 5 0 1 1 7 2c1.8 0 3.4 1 4.2 2.4M11.5 1.5v3h-3"></path></svg><span>重新开始</span></button></div></div>
 </div>
-<script src="./assets/app.js"></script>
+<script src="assets/app.js"></script>
 
 
 </body></html>
