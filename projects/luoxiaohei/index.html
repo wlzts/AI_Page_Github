@@ -10,6 +10,9 @@
 @font-face{font-family:PlexMono;src:url('assets/47aad479ca.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap}
 @font-face{font-family:PlexMono;src:url('assets/6e8efdedd4.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
 :root{
+  --hair:rgba(255,255,255,.55);
+  --hair-soft:rgba(255,255,255,.36);
+  --soft:rgba(255,255,255,.07);
   color-scheme:dark;
   --ink:#2260d9;
   --orange:#ffffff;
@@ -170,12 +173,13 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:6px}
   .scroll-cue,.scroll-cue svg{transition:none}
 }
 
-:root{--hair:rgba(255,255,255,.55);--hair-soft:rgba(255,255,255,.36);--soft:rgba(255,255,255,.07)}
-html[data-tone=light]{color-scheme:light;--paper:#1b1512;--hair:rgba(27,21,18,.42);--hair-soft:rgba(27,21,18,.26);--soft:rgba(27,21,18,.06)}
-html[data-tone=light] .quiet{color:#6f675f}
+html[data-tone=light]{
+  --paper:#1b1512;--hair:rgba(27,21,18,.45);--hair-soft:rgba(27,21,18,.28);--soft:rgba(27,21,18,.06);
+}
+html[data-tone=light] .quiet,html[data-tone=light] .hud-meta{color:#6b6257}
 html[data-tone=light] #loading{color:#1b1512}
-html[data-tone=light] .hud{text-shadow:0 1px 0 rgba(255,255,255,.55)}
-html[data-tone=light] .cover-slider,html[data-tone=light] .gauge-track{background:var(--hair-soft)}
+html[data-tone=light] .hud,html[data-tone=light] .brand,html[data-tone=light] .end-link{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[data-tone=light] #bg-editor input.hex{background:#fff;color:#1b1512;border-color:var(--hair-soft)}
 </style>
 <link rel="preload" href="./flow-globe.svg" as="image"/>
 </head>
