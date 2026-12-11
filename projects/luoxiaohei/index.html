@@ -180,6 +180,40 @@ html[data-tone=light] .quiet,html[data-tone=light] .hud-meta{color:#6b6257}
 html[data-tone=light] #loading{color:#1b1512}
 html[data-tone=light] .hud,html[data-tone=light] .brand,html[data-tone=light] .end-link{text-shadow:0 1px 0 rgba(255,255,255,.6)}
 html[data-tone=light] #bg-editor input.hex{background:#fff;color:#1b1512;border-color:var(--hair-soft)}
+
+/* ===== 角色图鉴墙 ===== */
+#gallery-link{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit}
+#gallery-link:hover{opacity:.6}
+#gallery{position:fixed;inset:0;z-index:60;display:none}
+#gallery.open{display:block}
+#gallery .g-backdrop{position:absolute;inset:0;background:rgba(10,9,8,.78);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%)}
+#gallery .g-panel{position:absolute;inset:clamp(10px,3vh,42px) clamp(10px,3vw,56px);background:rgba(16,14,12,.94);border:1px solid rgba(255,255,255,.14);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+#gallery .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,32px) 12px}
+#gallery .g-kicker{margin:0;font:200 10px PlexMono,Menlo,monospace;letter-spacing:.34em;color:rgba(255,255,255,.4)}
+#gallery h2{margin:6px 0 4px;font-size:clamp(20px,2.2vw,28px);font-weight:300;letter-spacing:.06em;color:#fffaf1}
+#gallery .g-sub{margin:0;font-size:12px;color:rgba(255,255,255,.46);letter-spacing:.08em}
+#gallery .g-close{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fffaf1;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
+#gallery .g-close svg{width:14px;height:14px}
+#gallery .g-close:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);transform:rotate(90deg)}
+#gallery .g-grid{flex:1;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(10px,1.2vw,18px);padding:8px clamp(16px,2.4vw,32px) clamp(20px,3vh,34px)}
+#gallery .g-card{margin:0;display:flex;flex-direction:column;gap:8px}
+#gallery .g-shot{position:relative;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(170deg,#f7f3ea,#e9e2d4);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
+#gallery .g-shot img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#gallery .g-card:hover .g-shot img{transform:scale(1.05)}
+#gallery .g-card figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px;letter-spacing:.04em;color:#fffaf1}
+#gallery .g-card figcaption b{font-weight:400}
+#gallery .g-card figcaption span{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.1em;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:1px 7px;white-space:nowrap}
+#gallery .g-card[data-tag=设定稿]{grid-column:span 2}
+#gallery .g-card[data-tag=设定稿] .g-shot{aspect-ratio:3/2;background:linear-gradient(170deg,#efe9db,#ded5c4)}
+@media(max-width:720px){#gallery .g-card[data-tag=设定稿]{grid-column:span 2}#gallery .g-card[data-tag=设定稿] .g-shot{aspect-ratio:4/3}}
+html.gallery-open{overflow:hidden}
+html[data-tone=light] #gallery .g-panel{background:rgba(250,247,240,.97);border-color:rgba(27,21,18,.16)}
+html[data-tone=light] #gallery h2,html[data-tone=light] #gallery .g-card figcaption{color:#1b1512}
+html[data-tone=light] #gallery .g-kicker,html[data-tone=light] #gallery .g-sub{color:rgba(27,21,18,.5)}
+html[data-tone=light] #gallery .g-close{color:#1b1512;border-color:rgba(27,21,18,.2)}
+html[data-tone=light] #gallery .g-backdrop{background:rgba(250,247,240,.8)}
+html[data-tone=light] #gallery .g-card figcaption span{color:rgba(27,21,18,.5);border-color:rgba(27,21,18,.18)}
+@media(max-width:720px){#gallery .g-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}#gallery .g-panel{inset:8px;border-radius:18px}}
 </style>
 <link rel="preload" href="./flow-globe.svg" as="image"/>
 </head>
