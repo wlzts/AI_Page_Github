@@ -1,0 +1,146 @@
+{
+  "site": "epic-free-games",
+  "generatedAt": "2026-12-18T00:12:00.331Z",
+  "source": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions",
+  "note": "数据来自 Epic 商店公开接口，刷新点为每周四 16:00 UTC，大促期间可能每日轮换。以商店页面为准。",
+  "regions": [
+    {
+      "key": "cn",
+      "label": "国区",
+      "country": "CN",
+      "ok": true,
+      "current": [
+        {
+          "id": "b5d4165634b946f2a40e5162a7b6288f",
+          "title": "My Time at Sandrock",
+          "description": "My Time at Sandrock",
+          "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+          "storeUrl": "https://store.epicgames.com/zh-CN/p/my-time-at-sandrock",
+          "startAt": "2026-12-17T16:00:00.000Z",
+          "endAt": "2026-12-18T16:00:00.000Z",
+          "kind": "current",
+          "region": "cn",
+          "originalPrice": 0,
+          "discountPrice": 0,
+          "currency": "CNY",
+          "slug": "my-time-at-sandrock"
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "7b086ec5e2da42aa95a0197c4bea79e2",
+          "title": "Mystery Game 3 - Holiday Sale 2026",
+          "description": "Mystery Game 3 - Holiday Sale 2026",
+          "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+          "storeUrl": "https://store.epicgames.com/zh-CN/free-games",
+          "startAt": "2026-12-18T16:00:00.000Z",
+          "endAt": "2026-12-19T16:00:00.000Z",
+          "kind": "upcoming",
+          "region": "cn",
+          "originalPrice": 0,
+          "discountPrice": 0,
+          "currency": "CNY",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "key": "us",
+      "label": "美区",
+      "country": "US",
+      "ok": true,
+      "current": [
+        {
+          "id": "b5d4165634b946f2a40e5162a7b6288f",
+          "title": "My Time at Sandrock",
+          "description": "My Time at Sandrock",
+          "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+          "storeUrl": "https://store.epicgames.com/en-US/p/my-time-at-sandrock",
+          "startAt": "2026-12-17T16:00:00.000Z",
+          "endAt": "2026-12-18T16:00:00.000Z",
+          "kind": "current",
+          "region": "us",
+          "originalPrice": 0,
+          "discountPrice": 0,
+          "currency": "USD",
+          "slug": "my-time-at-sandrock"
+        }
+      ],
+      "upcoming": [
+        {
+          "id": "7b086ec5e2da42aa95a0197c4bea79e2",
+          "title": "Mystery Game 3 - Holiday Sale 2026",
+          "description": "Mystery Game 3 - Holiday Sale 2026",
+          "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+          "storeUrl": "https://store.epicgames.com/en-US/free-games",
+          "startAt": "2026-12-18T16:00:00.000Z",
+          "endAt": "2026-12-19T16:00:00.000Z",
+          "kind": "upcoming",
+          "region": "us",
+          "originalPrice": 0,
+          "discountPrice": 0,
+          "currency": "USD",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "7b086ec5e2da42aa95a0197c4bea79e2",
+      "title": "Mystery Game 3 - Holiday Sale 2026",
+      "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "storeUrl": "https://store.epicgames.com/zh-CN/free-games",
+      "startAt": "2026-12-18T16:00:00.000Z",
+      "endAt": "2026-12-19T16:00:00.000Z",
+      "kind": "history",
+      "region": "cn",
+      "originalPrice": 0,
+      "discountPrice": 0,
+      "currency": "CNY",
+      "slug": null
+    },
+    {
+      "id": "7b086ec5e2da42aa95a0197c4bea79e2",
+      "title": "Mystery Game 3 - Holiday Sale 2026",
+      "image": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "storeUrl": "https://store.epicgames.com/en-US/free-games",
+      "startAt": "2026-12-18T16:00:00.000Z",
+      "endAt": "2026-12-19T16:00:00.000Z",
+      "kind": "history",
+      "region": "us",
+      "originalPrice": 0,
+      "discountPrice": 0,
+      "currency": "USD",
+      "slug": null
+    },
+    {
+      "id": "b5d4165634b946f2a40e5162a7b6288f",
+      "title": "My Time at Sandrock",
+      "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/my-time-at-sandrock",
+      "startAt": "2026-12-17T16:00:00.000Z",
+      "endAt": "2026-12-18T16:00:00.000Z",
+      "kind": "history",
+      "region": "cn",
+      "originalPrice": 0,
+      "discountPrice": 0,
+      "currency": "CNY",
+      "slug": "my-time-at-sandrock"
+    },
+    {
+      "id": "b5d4165634b946f2a40e5162a7b6288f",
+      "title": "My Time at Sandrock",
+      "image": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
+      "storeUrl": "https://store.epicgames.com/en-US/p/my-time-at-sandrock",
+      "startAt": "2026-12-17T16:00:00.000Z",
+      "endAt": "2026-12-18T16:00:00.000Z",
+      "kind": "history",
+      "region": "us",
+      "originalPrice": 0,
+      "discountPrice": 0,
+      "currency": "USD",
+      "slug": "my-time-at-sandrock"
+    }
+  ]
+}

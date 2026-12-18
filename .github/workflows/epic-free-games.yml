@@ -1,0 +1,49 @@
+name: Update Epic free games
+
+on:
+  schedule:
+    # 每天 16:10 UTC 跑一次：既是每周四 16:00 UTC 刷新点之后，也能跟上大促期间的每日轮换
+    - cron: "10 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epic-free-games
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch free games
+        run: node projects/epic-free-games/fetch.mjs --out projects/epic-free-games/data/free-games.json
+
+      - name: Commit if changed
+        run: |
+          DATA=projects/epic-free-games/data/free-games.json
+          if git diff --quiet -- "$DATA"; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          # 只有 generatedAt 变化时不提交，避免每天一次空提交
+          BODY=$(git diff -U0 -- "$DATA" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | grep -v 'generatedAt' || true)
+          if [ -z "$BODY" ]; then
+            echo "只有时间戳变化，跳过提交"
+            git checkout -- "$DATA"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DATA"
+          git commit -m "chore(epic-free-games): 更新免费游戏数据 $(date -u +%F)"
+          git push
