@@ -2,22 +2,24 @@
 window.AIPageLayout = {
   "version": 10,
   "order": [
+    "epic-free-games",
+    "luoxiaohei",
+    "Lyrictype Project",
     "screen-room",
     "water-tracker",
-    "Lyrictype Project",
-    "wash-hair",
     "gomoku",
+    "wash-hair",
     "basketball-position-matching",
     "fit-meal",
     "basketball-shot",
     "eat-what",
     "wordvideo",
+    "playable-resume",
+    "cartoon",
     "do-divination",
     "white-house-master",
-    "playable-resume",
-    "future-park",
-    "cartoon",
-    "https://wlzts.dpdns.org"
+    "https://wlzts.dpdns.org",
+    "future-park"
   ],
   "settings": {
     "desktop": {
@@ -53,7 +55,7 @@ window.AIPageLayout = {
     },
     "water-tracker": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 4,
         "rowSpan": 2
       },
       "tablet": {
@@ -63,7 +65,7 @@ window.AIPageLayout = {
     },
     "wash-hair": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -73,7 +75,7 @@ window.AIPageLayout = {
     },
     "basketball-position-matching": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -83,7 +85,7 @@ window.AIPageLayout = {
     },
     "fit-meal": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -93,7 +95,7 @@ window.AIPageLayout = {
     },
     "gomoku": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -103,7 +105,7 @@ window.AIPageLayout = {
     },
     "basketball-shot": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -113,7 +115,7 @@ window.AIPageLayout = {
     },
     "eat-what": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -123,7 +125,7 @@ window.AIPageLayout = {
     },
     "wordvideo": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       },
       "tablet": {
@@ -133,8 +135,8 @@ window.AIPageLayout = {
     },
     "do-divination": {
       "desktop": {
-        "colSpan": 3,
-        "rowSpan": 2
+        "colSpan": 1,
+        "rowSpan": 1
       },
       "tablet": {
         "colSpan": 3,
@@ -143,8 +145,8 @@ window.AIPageLayout = {
     },
     "white-house-master": {
       "desktop": {
-        "colSpan": 3,
-        "rowSpan": 2
+        "colSpan": 1,
+        "rowSpan": 1
       },
       "tablet": {
         "colSpan": 3,
@@ -163,7 +165,7 @@ window.AIPageLayout = {
     },
     "Lyrictype Project": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 5,
         "rowSpan": 2
       },
       "tablet": {
@@ -173,19 +175,31 @@ window.AIPageLayout = {
     },
     "future-park": {
       "desktop": {
-        "colSpan": 3,
-        "rowSpan": 2
+        "colSpan": 1,
+        "rowSpan": 1
       }
     },
     "cartoon": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 2,
         "rowSpan": 2
       }
     },
     "https://wlzts.dpdns.org": {
       "desktop": {
-        "colSpan": 3,
+        "colSpan": 1,
+        "rowSpan": 1
+      }
+    },
+    "epic-free-games": {
+      "desktop": {
+        "colSpan": 6,
+        "rowSpan": 2
+      }
+    },
+    "luoxiaohei": {
+      "desktop": {
+        "colSpan": 6,
         "rowSpan": 2
       }
     }
