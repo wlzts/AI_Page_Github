@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1e9" />
+  <meta name="description" content="每周自动更新 Epic Games Store 免费游戏：本周可领、下周预告、领取倒计时与往期记录。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🎮</text></svg>" type="image/svg+xml" />
+  <meta property="og:title" content="Epic 本周免费 · 每周自动更新" />
+  <meta property="og:description" content="本周可领、下周预告、倒计时与往期记录，每周四自动刷新。" />
+  <title>Epic 本周免费</title>
+  <style>
+    :root{--bg:#f4f1e9;--paper:#fffdf7;--ink:#161711;--muted:#77766e;--line:#d8d4c8;--accent:#155b4a;--accent-2:#2f6b53;--warn:#9b3f32;--shadow:0 18px 55px rgba(39,42,35,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 12% -8%,rgba(21,91,74,.13),transparent 35%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}button{font:inherit}
+    .shell{width:min(100%,1120px);margin:0 auto;padding:18px 16px 56px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:850;letter-spacing:.08em}
+    .brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#fff;background:var(--accent);box-shadow:0 8px 20px rgba(21,91,74,.2);font-size:15px}
+    .mini-link{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);text-decoration:none;font-size:11px;font-weight:750;transition:.18s}
+    .mini-link:hover{border-color:var(--accent);color:var(--accent)}
+    .hero{padding:46px 0 20px}
+    .eyebrow{margin:0 0 14px;color:var(--accent);font-size:12px;font-weight:850;letter-spacing:.16em}
+    h1{margin:0;font-size:clamp(38px,8vw,72px);line-height:1.02;letter-spacing:-.055em}
+    .hero-copy{max-width:640px;margin:18px 0 0;color:var(--muted);font-size:clamp(14px,2vw,17px);line-height:1.8}
+    .meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.5);color:#56574f;font-size:11px}
+    .pill b{color:var(--ink);font-weight:800}
+    .pill.stale{border-color:rgba(155,63,50,.35);background:rgba(155,63,50,.08);color:var(--warn)}
+    .seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
+    .seg button{padding:7px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:.18s}
+    .seg button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(21,91,74,.22)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 16px}
+    .section-head h2{margin:0;font-size:22px;letter-spacing:-.03em}
+    .section-head .hint{color:var(--muted);font-size:11px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+    .card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(22,23,17,.1);border-radius:22px;background:var(--paper);box-shadow:0 8px 24px rgba(39,42,35,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(21,91,74,.3)}
+    .thumb{position:relative;aspect-ratio:16/9;background:#e7e3d7;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+    .card:hover .thumb img{transform:scale(1.03)}
+    .badge{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(12,18,16,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;backdrop-filter:blur(6px)}
+    .badge.free{background:var(--accent)}
+    .badge.soon{background:#4a4a52}
+    .body{display:flex;flex-direction:column;gap:10px;padding:18px;flex:1}
+    .body h3{margin:0;font-size:21px;line-height:1.25;letter-spacing:-.025em}
+    .desc{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .time{display:flex;flex-wrap:wrap;gap:8px;color:#5c5d55;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .time span{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(21,91,74,.05)}
+    .time span.urgent{color:var(--warn);border-color:rgba(155,63,50,.3);background:rgba(155,63,50,.07)}
+    .actions{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;transition:.18s;box-shadow:0 8px 20px rgba(21,91,74,.18)}
+    .btn:hover{background:var(--accent-2);transform:translateY(-1px)}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(21,91,74,.28);box-shadow:none}
+    .state{padding:28px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:13px;line-height:1.8;background:rgba(255,255,255,.4)}
+    .history{margin-top:8px;border-top:1px solid var(--line)}
+    .row{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(216,212,200,.7);text-decoration:none;transition:.18s}
+    .row:hover{background:rgba(21,91,74,.045)}
+    .row img{width:56px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#e7e3d7}
+    .row .t{min-width:0;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .row .d{color:var(--muted);font-size:11px;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .row .go{color:var(--accent);font-size:11px;font-weight:800;white-space:nowrap}
+    footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9}
+    footer code{padding:1px 5px;border-radius:5px;background:rgba(21,91,74,.08);color:#3d6b5d;font-size:10.5px}
+    @media(max-width:720px){.shell{padding:12px 12px 40px}.hero{padding:36px 2px 12px}.grid{grid-template-columns:1fr}.section-head{margin:28px 0 12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav">
+      <div class="brand"><span class="brand-mark">🎮</span>EPIC 周免</div>
+      <a class="mini-link" href="../../">← 网页实验室</a>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">WEEKLY FREE GAMES · AUTO UPDATED</p>
+      <h1>本周，<br />Epic 送什么。</h1>
+      <p class="hero-copy">每周四自动抓一次 Epic 商店的免费游戏，本周可领的、下周要来的，连倒计时一起摆在这里。点开就是对应的商店页面。</p>
+      <div class="meta-row" id="metaRow">
+        <div class="seg" id="regionSeg" role="tablist" aria-label="区服"></div>
+        <span class="pill" id="updatePill">数据加载中…</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="nowTitle">
+      <div class="section-head"><h2 id="nowTitle">本周免费</h2><span class="hint" id="nowHint"></span></div>
+      <div class="grid" id="nowGrid"></div>
+      <div class="state" id="nowState" hidden></div>
+    </section>
+
+    <section aria-labelledby="nextTitle">
+      <div class="section-head"><h2 id="nextTitle">下周预告</h2><span class="hint" id="nextHint"></span></div>
+      <div class="grid" id="nextGrid"></div>
+      <div class="state" id="nextState" hidden></div>
+    </section>
+
+    <section aria-labelledby="historyTitle">
+      <div class="section-head"><h2 id="historyTitle">往期记录</h2><span class="hint">每次运行自动存档</span></div>
+      <div class="history" id="historyList"></div>
+      <div class="state" id="historyState" hidden>还没有历史记录，下次运行就会开始积累。</div>
+    </section>
+
+    <footer>
+      数据来自 Epic 商店公开接口 <code>freeGamesPromotions</code>，由 GitHub Actions 每天 16:10 UTC 运行一次（内容变化才提交），刷新点是每周四 16:00 UTC，也就是北京时间周五 00:00；大促期间可能每日轮换。<br />
+      页面只是索引，实际价格、可领状态与地区限制以 Epic 商店为准。页面内时间均为北京时间。
+    </footer>
+  </main>
+
+  <script>
+    const DATA_URL = "./data/free-games.json";
+    const TZ = "Asia/Shanghai";
+    const state = { data: null, regionKey: null };
+
+    const esc = (v) => String(v ?? "").replace(/[&<>'"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c]));
+    const dateFmt = (iso, opts = {}) => {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "—";
+      return new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, month: "numeric", day: "numeric", ...opts }).format(d);
+    };
+    const dtFmt = (iso) => dateFmt(iso, { hour: "2-digit", minute: "2-digit", weekday: "short" });
+
+    function remain(endIso) {
+      const ms = Date.parse(endIso) - Date.now();
+      if (!Number.isFinite(ms)) return "";
+      if (ms <= 0) return "已结束";
+      const h = Math.floor(ms / 3.6e6);
+      const d = Math.floor(h / 24);
+      const hh = h % 24;
+      const m = Math.floor(ms / 6e4) % 60;
+      if (d > 0) return `还剩 ${d} 天 ${hh} 小时`;
+      if (h > 0) return `还剩 ${hh} 小时 ${m} 分`;
+      return `还剩 ${m} 分钟`;
+    }
+
+    function displayTitle(item) {
+      const t = (item.title || "").trim();
+      if (!/^mystery\s*game/i.test(t)) return t || "未命名";
+      return t.replace(/^mystery\s*game\s*(\d+)?\s*(?:[-–]\s*holiday sale\s*(\d{4}))?/i, (_m, n, y) =>
+        `神秘游戏${n ? ` ${n}` : ""}${y ? ` · ${y} 假日特卖` : ""}`);
+    }
+
+    function cardHtml(item, kind) {
+      const rawDesc = (item.description || "").trim();
+      const isMystery = /^mystery\s*game/i.test((item.title || "").trim());
+      const desc = isMystery
+        ? "Epic 大促神秘游戏，名称要等揭晓那一刻才会显示。"
+        : (rawDesc && rawDesc !== (item.title || "").trim() ? rawDesc : "");
+      const urgent = kind === "current" ? (Date.parse(item.endAt) - Date.now()) < 24 * 3600e3 : false;
+      const timeLine = kind === "current"
+        ? `<span class="${urgent ? "urgent" : ""}" data-end="${esc(item.endAt)}">${esc(remain(item.endAt))}</span><span>截止 ${esc(dtFmt(item.endAt))}</span>`
+        : `<span>开始 ${esc(dtFmt(item.startAt))}</span><span>截止 ${esc(dtFmt(item.endAt))}</span>`;
+      const label = kind === "current" ? "现在可领" : "即将开始";
+      return `<article class="card">
+        <div class="thumb">
+          ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.title)} 封面" loading="lazy" referrerpolicy="no-referrer" />` : ""}
+          <span class="badge ${kind === "current" ? "free" : "soon"}">${label}</span>
+        </div>
+        <div class="body">
+          <h3>${esc(displayTitle(item))}</h3>
+          ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
+          <div class="time">${timeLine}</div>
+          <div class="actions">
+            <a class="btn" href="${esc(item.storeUrl)}" target="_blank" rel="noopener noreferrer">${kind === "current" ? "去 Epic 领取 ↗" : "去商店看看 ↗"}</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderRegion() {
+      const data = state.data;
+      const regions = (data?.regions || []).filter((r) => r.ok);
+      const seg = document.getElementById("regionSeg");
+      if (!regions.length) {
+        seg.innerHTML = "";
+        return;
+      }
+      if (!regions.some((r) => r.key === state.regionKey)) state.regionKey = regions[0].key;
+      seg.innerHTML = regions.map((r) => `<button type="button" role="tab" data-key="${esc(r.key)}" aria-selected="${r.key === state.regionKey}">${esc(r.label)}</button>`).join("");
+      seg.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.regionKey = b.dataset.key;
+          renderAll();
+        });
+      });
+
+      const region = regions.find((r) => r.key === state.regionKey);
+      const nowGrid = document.getElementById("nowGrid");
+      const nowState = document.getElementById("nowState");
+      const nextGrid = document.getElementById("nextGrid");
+      const nextState = document.getElementById("nextState");
+
+      nowGrid.innerHTML = (region.current || []).map((i) => cardHtml(i, "current")).join("");
+      nowState.hidden = (region.current || []).length > 0;
+      nowState.textContent = "这个区服本周暂时没有新的免费游戏。Epic 的刷新点是北京时间周五 00:00，稍后再来看。";
+
+      nextGrid.innerHTML = (region.upcoming || []).map((i) => cardHtml(i, "upcoming")).join("");
+      nextState.hidden = (region.upcoming || []).length > 0;
+      nextState.textContent = "下周的名单还没公布，通常在下一次刷新时一起出现。";
+
+      document.getElementById("nowHint").textContent = `${region.label} · ${(region.current || []).length} 款`;
+      document.getElementById("nextHint").textContent = `${region.label} · ${(region.upcoming || []).length} 款`;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const empty = document.getElementById("historyState");
+      const shown = new Set();
+      for (const r of (state.data?.regions || [])) {
+        for (const item of [...(r.current || []), ...(r.upcoming || [])]) {
+          shown.add(`${item.id || item.title}|${item.startAt}`);
+        }
+      }
+      const seen = new Set();
+      const rows = [];
+      for (const h of (state.data?.history || [])) {
+        const key = `${h.id || h.title}|${h.startAt}`;
+        if (seen.has(key) || shown.has(key)) continue;
+        seen.add(key);
+        rows.push(h);
+      }
+      list.innerHTML = rows.slice(0, 30).map((h) => `<a class="row" href="${esc(h.storeUrl)}" target="_blank" rel="noopener noreferrer">
+        ${h.image ? `<img src="${esc(h.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : `<span></span>`}
+        <div><div class="t">${esc(displayTitle(h))}</div><div class="d">${esc(dateFmt(h.startAt))} — ${esc(dateFmt(h.endAt))} · ${esc(h.region === "us" ? "美区" : "国区")}</div></div>
+        <span class="go">查看 ↗</span>
+      </a>`).join("");
+      empty.hidden = rows.length > 0;
+    }
+
+    function renderMeta() {
+      const pill = document.getElementById("updatePill");
+      const gen = state.data?.generatedAt;
+      if (!gen) {
+        pill.textContent = "数据加载失败";
+        return;
+      }
+      const ageH = (Date.now() - Date.parse(gen)) / 3.6e6;
+      const stale = ageH > 24 * 9;
+      pill.className = `pill${stale ? " stale" : ""}`;
+      pill.innerHTML = `数据更新于 <b>${esc(dtFmt(gen))}</b>${stale ? " · 可能已过期" : ""}`;
+    }
+
+    function tickCountdown() {
+      document.querySelectorAll("[data-end]").forEach((el) => {
+        const text = remain(el.dataset.end);
+        if (text) el.textContent = text;
+      });
+    }
+
+    function renderAll() {
+      renderMeta();
+      renderRegion();
+      renderHistory();
+      tickCountdown();
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`data HTTP ${res.status}`);
+        state.data = await res.json();
+        renderAll();
+        setInterval(tickCountdown, 30000);
+      } catch (err) {
+        document.getElementById("updatePill").textContent = "数据读取失败";
+        ["nowState", "nextState"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.hidden = false;
+          el.textContent = "数据文件读取失败，可能是还没生成或路径不对。请检查 data/free-games.json 是否存在。";
+        });
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
