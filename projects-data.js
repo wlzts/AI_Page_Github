@@ -1,6 +1,18 @@
 /* 由 V8 在线管理员后台发布。AI_Page 首页与可玩简历共享此数据。 */
 window.AIProjects = [
   {
+    "id": "epic-free-games",
+    "title": "Epic 本周免费",
+    "description": "每周自动抓一次 Epic 商店的免费游戏，本周可领的、下周要来的，连领取倒计时一起摆出来，还留着往期赠送记录。国区和美区可以切换。",
+    "category": "工具",
+    "date": "2026.12.18",
+    "path": "epic-free-games",
+    "accent": "#2f4a6b",
+    "keywords": "epic 免费游戏 周免 白嫖 领取 倒计时 游戏 每周 free games",
+    "externalUrl": "",
+    "visible": true
+  },
+  {
     "id": "luoxiaohei",
     "title": "罗小黑战记 · 风之旅",
     "description": "单文件 Three.js 滚动叙事：小黑沿着公路一路奔跑，无限、风息、阿根、玄离等角色原画立绘依次入画，结尾是点阵字「罗小黑战记」。带自动播放与《晚安喵》背景音乐。",
