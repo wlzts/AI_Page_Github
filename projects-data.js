@@ -1,6 +1,18 @@
 /* 由 V8 在线管理员后台发布。AI_Page 首页与可玩简历共享此数据。 */
 window.AIProjects = [
   {
+    "id": "dunk-100",
+    "title": "起跳日记",
+    "description": "下班后练扣篮。打开当天的训练，看动作示范、跟着倒计时做完每组，再记下摸高成绩。",
+    "category": "运动",
+    "date": "2026.12.21",
+    "path": "dunk-100",
+    "accent": "#bd5025",
+    "keywords": "篮球 扣篮 弹跳 训练 居家 运动 打卡 摸高 100天",
+    "externalUrl": "",
+    "visible": true
+  },
+  {
     "id": "epic-free-games",
     "title": "Epic 本周免费",
     "description": "每周自动抓一次 Epic 商店的免费游戏，本周可领的、下周要来的，连领取倒计时一起摆出来，还留着往期赠送记录。国区和美区可以切换。",

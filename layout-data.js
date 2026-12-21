@@ -9,6 +9,7 @@ window.AIPageLayout = {
     "water-tracker",
     "gomoku",
     "wash-hair",
+    "dunk-100",
     "basketball-position-matching",
     "fit-meal",
     "basketball-shot",
@@ -43,6 +44,16 @@ window.AIPageLayout = {
     "cardPadding": 22
   },
   "cards": {
+    "dunk-100": {
+      "desktop": {
+        "colSpan": 4,
+        "rowSpan": 2
+      },
+      "tablet": {
+        "colSpan": 3,
+        "rowSpan": 2
+      }
+    },
     "screen-room": {
       "desktop": {
         "colSpan": 3,
