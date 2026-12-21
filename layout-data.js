@@ -2,6 +2,7 @@
 window.AIPageLayout = {
   "version": 10,
   "order": [
+    "dunk-100",
     "epic-free-games",
     "luoxiaohei",
     "Lyrictype Project",
@@ -9,7 +10,6 @@ window.AIPageLayout = {
     "water-tracker",
     "gomoku",
     "wash-hair",
-    "dunk-100",
     "basketball-position-matching",
     "fit-meal",
     "basketball-shot",
@@ -46,8 +46,8 @@ window.AIPageLayout = {
   "cards": {
     "dunk-100": {
       "desktop": {
-        "colSpan": 4,
-        "rowSpan": 2
+        "colSpan": 12,
+        "rowSpan": 1
       },
       "tablet": {
         "colSpan": 3,
