@@ -1,20 +1,20 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-23T03:22:35.204Z",
+  "generatedAt": "2026-12-23T03:23:57.351Z",
   "configured": true,
   "dryRun": false,
   "account": {
     "displayName": "长的丑就是好",
     "masked": "长***好"
   },
-  "country": "US",
-  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51236949199",
+  "country": "CN",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51237178177",
   "results": [
     {
       "offerId": "b2472cbf4aba450cb3b11381e23636a8",
       "title": "Dungeon Clawler",
       "endAt": "2026-12-23T16:00:00.000Z",
-      "storeUrl": "https://store.epicgames.com/en-US/p/dungeon-clawler-e9f16f",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/dungeon-clawler-e9f16f",
       "status": "manual",
       "statusText": "需手动确认",
       "method": null,
@@ -29,6 +29,14 @@
     "manual": 1
   },
   "runs": [
+    {
+      "at": "2026-12-23T03:23:57.351Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    },
     {
       "at": "2026-12-23T03:22:35.204Z",
       "claimed": 0,
