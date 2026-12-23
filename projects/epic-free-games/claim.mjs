@@ -43,7 +43,18 @@ const DRY_RUN = flag("dry-run");
 const PROBE = flag("probe");
 
 async function request(url, options = {}, timeout = 30000) {
-  const res = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
+  let res;
+  const method = String(options.method ?? "GET").toUpperCase();
+  for (let attempt = 0; ; attempt++) {
+    try {
+      res = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
+      break;
+    } catch (err) {
+      // 只对幂等请求重试，避免重复下单
+      if (method !== "GET" || attempt >= 2) throw err;
+      await sleep(1500 * (attempt + 1));
+    }
+  }
   const text = await res.text();
   let body = text;
   try {
@@ -212,13 +223,12 @@ async function fetchEntitlements(session) {
 
 function isOwned(offer, entitlements) {
   const ids = new Set([offer.offerId, ...offer.catalogItemIds]);
-  return entitlements.some(
-    (e) =>
-      e?.namespace === offer.namespace &&
-      e?.catalogItemId &&
-      ids.has(e.catalogItemId) &&
-      e?.status !== "REVOKED",
-  );
+  return entitlements.some((e) => {
+    if (!e || e.status === "REVOKED") return false;
+    if (e.catalogItemId && ids.has(e.catalogItemId)) return true;
+    // Epic 偶尔不下发 catalogItemId，此时按促销命名空间判定
+    return e.namespace === offer.namespace && !e.catalogItemId;
+  });
 }
 
 async function quickPurchase(session, offer, country) {
@@ -442,8 +452,17 @@ async function main() {
         }
       }
     } catch (err) {
-      entry.message = String(err?.message ?? err);
-      console.warn(`[fail] ${offer.title}: ${entry.message}`);
+      const message = String(err?.message ?? err);
+      if (/code_redemption_only|Code Redemption Service/i.test(message)) {
+        // Epic 把这个促销标成“只能走兑换码服务”，接口领取被拒，只能去商店页点“获取”
+        entry.status = "manual";
+        entry.statusText = STATUS_TEXT.manual;
+        entry.message = "Epic 限制：该限免只能在商店页面手动点“获取”。";
+        console.log(`[manual] ${offer.title}: 接口被 Epic 限制，需商店页手动领取`);
+      } else {
+        entry.message = message;
+        console.warn(`[fail] ${offer.title}: ${message}`);
+      }
     }
 
     const summaryKey = { claimed: "claimed", owned: "owned", manual: "manual", failed: "failed" }[entry.status];
