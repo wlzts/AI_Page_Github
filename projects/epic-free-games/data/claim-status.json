@@ -1,26 +1,42 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-23T02:40:00.000Z",
-  "configured": false,
+  "generatedAt": "2026-12-23T03:20:54.747Z",
+  "configured": true,
   "dryRun": false,
-  "account": null,
-  "country": null,
-  "runUrl": "",
+  "account": {
+    "displayName": "长的丑就是好",
+    "masked": "长***好"
+  },
+  "country": "CN",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51236688619",
   "results": [
     {
-      "title": "自动领取未开启",
-      "status": "skipped",
-      "statusText": "跳过",
-      "message": "在仓库 Secrets 里添加 EPIC_REFRESH_TOKEN 后即可每天自动领取。"
+      "offerId": "b2472cbf4aba450cb3b11381e23636a8",
+      "title": "Dungeon Clawler",
+      "endAt": "2026-12-23T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/dungeon-clawler-e9f16f",
+      "status": "manual",
+      "statusText": "需手动确认",
+      "method": null,
+      "message": "Epic 限制：该限免只能在商店页面手动点“获取”。"
     }
   ],
   "summary": {
-    "checked": 0,
+    "checked": 1,
     "claimed": 0,
     "owned": 0,
     "failed": 0,
-    "manual": 0
+    "manual": 1
   },
-  "runs": [],
+  "runs": [
+    {
+      "at": "2026-12-23T03:20:54.747Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    }
+  ],
   "note": "由 GitHub Actions 每天自动运行；领取结果以 Epic 账号游戏库为准。"
 }
