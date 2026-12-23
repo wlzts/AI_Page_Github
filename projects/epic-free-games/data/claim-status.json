@@ -1,0 +1,26 @@
+{
+  "site": "epic-free-games-claim",
+  "generatedAt": "2026-12-23T02:40:00.000Z",
+  "configured": false,
+  "dryRun": false,
+  "account": null,
+  "country": null,
+  "runUrl": "",
+  "results": [
+    {
+      "title": "自动领取未开启",
+      "status": "skipped",
+      "statusText": "跳过",
+      "message": "在仓库 Secrets 里添加 EPIC_REFRESH_TOKEN 后即可每天自动领取。"
+    }
+  ],
+  "summary": {
+    "checked": 0,
+    "claimed": 0,
+    "owned": 0,
+    "failed": 0,
+    "manual": 0
+  },
+  "runs": [],
+  "note": "由 GitHub Actions 每天自动运行；领取结果以 Epic 账号游戏库为准。"
+}

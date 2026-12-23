@@ -1,0 +1,84 @@
+name: Epic 自动领取
+
+on:
+  schedule:
+    # 每天 16:20 UTC：Epic 在 16:00 UTC 换新，假日特卖期间每天都有 24 小时限时游戏
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只检查，不真的领取"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epic-claim
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Epic 每次刷新可能轮换 refresh_token，轮换后的存到 Actions 缓存里（不落进公开仓库）
+      - name: 恢复上次的会话
+        uses: actions/cache/restore@v4
+        with:
+          path: .claim-session/session.json
+          key: epic-session-${{ github.run_id }}
+          restore-keys: epic-session-
+
+      - name: 领取本周免费游戏
+        id: claim
+        continue-on-error: true
+        env:
+          EPIC_REFRESH_TOKEN: ${{ secrets.EPIC_REFRESH_TOKEN }}
+          EPIC_COUNTRY: ${{ vars.EPIC_COUNTRY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node projects/epic-free-games/claim.mjs --dry-run
+          else
+            node projects/epic-free-games/claim.mjs
+          fi
+
+      - name: 保存刷新后的会话
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .claim-session/session.json
+          key: epic-session-${{ github.run_id }}
+
+      - name: 提交领取状态
+        if: always()
+        run: |
+          STATUS=projects/epic-free-games/data/claim-status.json
+          if [ ! -f "$STATUS" ]; then
+            echo "没有生成状态文件，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$STATUS"
+          if git diff --cached --quiet; then
+            echo "状态没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(epic-free-games): 领取结果 $(date -u +%F)"
+          git push
+
+      - name: 让失败可见
+        if: steps.claim.outcome == 'failure'
+        run: |
+          echo "::error::领取流程失败（多半是 refresh_token 失效），请重新运行 epic-auth.mjs 并更新 EPIC_REFRESH_TOKEN 密钥"
+          exit 1
