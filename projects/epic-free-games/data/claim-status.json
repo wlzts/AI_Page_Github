@@ -1,6 +1,6 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-23T03:23:57.351Z",
+  "generatedAt": "2026-12-23T21:22:18.839Z",
   "configured": true,
   "dryRun": false,
   "account": {
@@ -8,13 +8,13 @@
     "masked": "长***好"
   },
   "country": "CN",
-  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51237178177",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51441082763",
   "results": [
     {
-      "offerId": "b2472cbf4aba450cb3b11381e23636a8",
-      "title": "Dungeon Clawler",
-      "endAt": "2026-12-23T16:00:00.000Z",
-      "storeUrl": "https://store.epicgames.com/zh-CN/p/dungeon-clawler-e9f16f",
+      "offerId": "86cc1add6fcb4338a3507126ecb8c12b",
+      "title": "Fortune Seller",
+      "endAt": "2026-12-24T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/fortune-seller-218103",
       "status": "manual",
       "statusText": "需手动确认",
       "method": null,
@@ -29,6 +29,14 @@
     "manual": 1
   },
   "runs": [
+    {
+      "at": "2026-12-23T21:22:18.839Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    },
     {
       "at": "2026-12-23T03:23:57.351Z",
       "claimed": 0,
