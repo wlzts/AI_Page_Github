@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f1e9" />
-  <meta name="description" content="每周自动更新 Epic Games Store 免费游戏：本周可领、下周预告、领取倒计时与往期记录。" />
+  <meta name="description" content="每周自动更新 Epic Games Store 免费游戏：本周可领、下周预告、领取倒计时与往期记录，并每天自动领取。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🎮</text></svg>" type="image/svg+xml" />
   <meta property="og:title" content="Epic 本周免费 · 每周自动更新" />
-  <meta property="og:description" content="本周可领、下周预告、倒计时与往期记录，每周四自动刷新。" />
+  <meta property="og:description" content="本周可领、下周预告、倒计时与往期记录，每天自动领取。" />
   <title>Epic 本周免费</title>
   <style>
     :root{--bg:#f4f1e9;--paper:#fffdf7;--ink:#161711;--muted:#77766e;--line:#d8d4c8;--accent:#155b4a;--accent-2:#2f6b53;--warn:#9b3f32;--shadow:0 18px 55px rgba(39,42,35,.10)}
@@ -63,6 +63,21 @@
     .row .go{color:var(--accent);font-size:11px;font-weight:800;white-space:nowrap}
     footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9}
     footer code{padding:1px 5px;border-radius:5px;background:rgba(21,91,74,.08);color:#3d6b5d;font-size:10.5px}
+    /* 自动领取 */
+    .badge.claim{left:auto;right:12px;background:rgba(15,110,84,.92)}
+    .badge.manual{left:auto;right:12px;background:rgba(155,63,50,.9)}
+    .claim-list{display:flex;flex-direction:column;gap:8px}
+    .claim-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.55);text-decoration:none;transition:.18s}
+    .claim-row:hover{border-color:rgba(21,91,74,.35);background:rgba(21,91,74,.05)}
+    .claim-row>div{flex:1;min-width:0}
+    .claim-row .ct{font-size:13.5px;font-weight:750;line-height:1.4;word-break:break-word}
+    .claim-row .cd{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.6;word-break:break-word}
+    .chip{flex:none;padding:6px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+    .chip.ok{background:rgba(21,91,74,.13);color:var(--accent)}
+    .chip.soft{background:rgba(21,91,74,.07);color:#4d6b5f}
+    .chip.warn{background:rgba(155,63,50,.11);color:var(--warn)}
+    .claim-note{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+    .claim-note a{color:var(--accent);font-weight:750;text-decoration:none}
     @media(max-width:720px){.shell{padding:12px 12px 40px}.hero{padding:36px 2px 12px}.grid{grid-template-columns:1fr}.section-head{margin:28px 0 12px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
@@ -75,12 +90,13 @@
     </nav>
 
     <header class="hero">
-      <p class="eyebrow">WEEKLY FREE GAMES · AUTO UPDATED</p>
+      <p class="eyebrow">WEEKLY FREE GAMES · AUTO CLAIMED</p>
       <h1>本周，<br />Epic 送什么。</h1>
-      <p class="hero-copy">每周四自动抓一次 Epic 商店的免费游戏，本周可领的、下周要来的，连倒计时一起摆在这里。点开就是对应的商店页面。</p>
+      <p class="hero-copy">每周四自动抓一次 Epic 商店的免费游戏，本周可领的、下周要来的，连倒计时一起摆在这里。开了自动领取后，免费游戏会自己进库。</p>
       <div class="meta-row" id="metaRow">
         <div class="seg" id="regionSeg" role="tablist" aria-label="区服"></div>
         <span class="pill" id="updatePill">数据加载中…</span>
+        <span class="pill" id="claimPill">自动领取：读取中…</span>
       </div>
     </header>
 
@@ -88,6 +104,12 @@
       <div class="section-head"><h2 id="nowTitle">本周免费</h2><span class="hint" id="nowHint"></span></div>
       <div class="grid" id="nowGrid"></div>
       <div class="state" id="nowState" hidden></div>
+    </section>
+
+    <section aria-labelledby="claimTitle" id="claimSection" hidden>
+      <div class="section-head"><h2 id="claimTitle">自动领取</h2><span class="hint" id="claimHint">每天自动跑一次</span></div>
+      <div class="claim-list" id="claimList"></div>
+      <p class="claim-note" id="claimNote"></p>
     </section>
 
     <section aria-labelledby="nextTitle">
@@ -103,15 +125,22 @@
     </section>
 
     <footer>
-      数据来自 Epic 商店公开接口 <code>freeGamesPromotions</code>，由 GitHub Actions 每天 16:10 UTC 运行一次（内容变化才提交），刷新点是每周四 16:00 UTC，也就是北京时间周五 00:00；大促期间可能每日轮换。<br />
+      数据来自 Epic 商店公开接口 <code>freeGamesPromotions</code>，由 GitHub Actions 每天 16:10 UTC 抓一次（内容变化才提交），刷新点是每周四 16:00 UTC，也就是北京时间周五 00:00；大促期间可能每日轮换。<br />
+      自动领取由 GitHub Actions 每天 16:20 UTC（北京时间次日 00:20）跑一次，结果写在 <code>data/claim-status.json</code>，以 Epic 账号游戏库为准。<br />
       页面只是索引，实际价格、可领状态与地区限制以 Epic 商店为准。页面内时间均为北京时间。
     </footer>
   </main>
 
   <script>
     const DATA_URL = "./data/free-games.json";
+    const CLAIM_URL = "./data/claim-status.json";
     const TZ = "Asia/Shanghai";
-    const state = { data: null, regionKey: null };
+    const state = { data: null, claim: null, regionKey: null };
+
+    function claimByOffer(id) {
+      if (!id || !Array.isArray(state.claim?.results)) return null;
+      return state.claim.results.find((r) => r.offerId === id) || null;
+    }
 
     const esc = (v) => String(v ?? "").replace(/[&<>'"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c]));
     const dateFmt = (iso, opts = {}) => {
@@ -153,17 +182,24 @@
         ? `<span class="${urgent ? "urgent" : ""}" data-end="${esc(item.endAt)}">${esc(remain(item.endAt))}</span><span>截止 ${esc(dtFmt(item.endAt))}</span>`
         : `<span>开始 ${esc(dtFmt(item.startAt))}</span><span>截止 ${esc(dtFmt(item.endAt))}</span>`;
       const label = kind === "current" ? "现在可领" : "即将开始";
+      const claim = kind === "current" ? claimByOffer(item.id) : null;
+      const claimBadge = claim
+        ? `<span class="badge ${claim.status === "owned" || claim.status === "claimed" ? "claim" : "manual"}">${
+            claim.status === "owned" ? "已入库" : claim.status === "claimed" ? "刚领取" : "需手动"
+          }</span>`
+        : "";
       return `<article class="card">
         <div class="thumb">
           ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.title)} 封面" loading="lazy" referrerpolicy="no-referrer" />` : ""}
           <span class="badge ${kind === "current" ? "free" : "soon"}">${label}</span>
+          ${claimBadge}
         </div>
         <div class="body">
           <h3>${esc(displayTitle(item))}</h3>
           ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
           <div class="time">${timeLine}</div>
           <div class="actions">
-            <a class="btn" href="${esc(item.storeUrl)}" target="_blank" rel="noopener noreferrer">${kind === "current" ? "去 Epic 领取 ↗" : "去商店看看 ↗"}</a>
+            <a class="btn" href="${esc(item.storeUrl)}" target="_blank" rel="noopener noreferrer">${kind === "current" ? "去 Epic 看看 ↗" : "去商店看看 ↗"}</a>
           </div>
         </div>
       </article>`;
@@ -229,6 +265,60 @@
       empty.hidden = rows.length > 0;
     }
 
+    function renderClaim() {
+      const pill = document.getElementById("claimPill");
+      const section = document.getElementById("claimSection");
+      const list = document.getElementById("claimList");
+      const note = document.getElementById("claimNote");
+      const c = state.claim;
+
+      if (!c) {
+        pill.textContent = "自动领取：未开启";
+        section.hidden = true;
+        return;
+      }
+
+      if (!c.configured) {
+        pill.textContent = "自动领取：待授权";
+        section.hidden = false;
+        list.innerHTML = `<div class="claim-row"><div><div class="ct">还没接上 Epic 账号</div><div class="cd">把授权得到的 refresh token 存进仓库 Secret <code>EPIC_REFRESH_TOKEN</code>，之后每天北京时间 00:20 自动领取。</div></div><span class="chip warn">待授权</span></div>`;
+        note.textContent = "";
+        return;
+      }
+
+      const s = c.summary || {};
+      const hasIssue = (s.failed || 0) + (s.manual || 0) > 0;
+      pill.className = `pill${hasIssue ? " stale" : ""}`;
+      pill.innerHTML = `自动领取 <b>${esc(c.account?.masked || "已连接")}</b> · 新领 <b>${s.claimed ?? 0}</b> · 已有 <b>${s.owned ?? 0}</b>`;
+
+      const rank = { claimed: 0, manual: 1, failed: 2, owned: 3, skipped: 4 };
+      const rows = [...(c.results || [])].sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9));
+      section.hidden = rows.length === 0;
+      list.innerHTML = rows
+        .map((r) => {
+          const chip =
+            r.status === "claimed"
+              ? `<span class="chip ok">刚刚领取</span>`
+              : r.status === "owned"
+                ? `<span class="chip soft">已在库中</span>`
+                : r.status === "manual"
+                  ? `<span class="chip warn">需手动</span>`
+                  : `<span class="chip warn">${esc(r.statusText || "失败")}</span>`;
+          const detail = [r.message, r.endAt ? `截止 ${dtFmt(r.endAt)}` : ""].filter(Boolean).map(esc).join(" · ");
+          const inner = `<div><div class="ct">${esc(displayTitle(r))}</div>${detail ? `<div class="cd">${detail}</div>` : ""}</div>${chip}`;
+          return r.storeUrl && (r.status === "manual" || r.status === "failed")
+            ? `<a class="claim-row" href="${esc(r.storeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+            : `<div class="claim-row">${inner}</div>`;
+        })
+        .join("");
+
+      const bits = [`上次运行 ${esc(dtFmt(c.generatedAt))}`];
+      if (c.country) bits.push(`地区 ${esc(c.country)}`);
+      if (c.dryRun) bits.push("本次为演练模式，未真正领取");
+      if (c.runUrl) bits.push(`<a href="${esc(c.runUrl)}" target="_blank" rel="noopener noreferrer">查看运行日志 ↗</a>`);
+      note.innerHTML = bits.join(" · ");
+    }
+
     function renderMeta() {
       const pill = document.getElementById("updatePill");
       const gen = state.data?.generatedAt;
@@ -251,26 +341,36 @@
 
     function renderAll() {
       renderMeta();
+      renderClaim();
       renderRegion();
       renderHistory();
       tickCountdown();
     }
 
+    async function loadJson(url, label) {
+      const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`${label} HTTP ${res.status}`);
+      return res.json();
+    }
+
     async function boot() {
-      try {
-        const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-cache" });
-        if (!res.ok) throw new Error(`data HTTP ${res.status}`);
-        state.data = await res.json();
-        renderAll();
-        setInterval(tickCountdown, 30000);
-      } catch (err) {
+      const [data, claim] = await Promise.allSettled([loadJson(DATA_URL, "data"), loadJson(CLAIM_URL, "claim")]);
+      state.data = data.status === "fulfilled" ? data.value : null;
+      state.claim = claim.status === "fulfilled" ? claim.value : null;
+
+      if (!state.data) {
         document.getElementById("updatePill").textContent = "数据读取失败";
         ["nowState", "nextState"].forEach((id) => {
           const el = document.getElementById(id);
           el.hidden = false;
           el.textContent = "数据文件读取失败，可能是还没生成或路径不对。请检查 data/free-games.json 是否存在。";
         });
+        renderClaim();
+        return;
       }
+
+      renderAll();
+      setInterval(tickCountdown, 30000);
     }
 
     boot();
