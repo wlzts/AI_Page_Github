@@ -54,6 +54,7 @@ jobs:
 
       - name: 保存刷新后的会话
         if: always()
+        continue-on-error: true
         uses: actions/cache/save@v4
         with:
           path: .claim-session/session.json
@@ -75,7 +76,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore(epic-free-games): 领取结果 $(date -u +%F)"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            echo "推送失败，重试第 $i 次"
+            sleep 5
+          done
 
       - name: 让失败可见
         if: steps.claim.outcome == 'failure'
