@@ -1,6 +1,6 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-23T03:20:54.747Z",
+  "generatedAt": "2026-12-23T03:21:57.237Z",
   "configured": true,
   "dryRun": false,
   "account": {
@@ -8,7 +8,7 @@
     "masked": "长***好"
   },
   "country": "CN",
-  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51236688619",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51236853194",
   "results": [
     {
       "offerId": "b2472cbf4aba450cb3b11381e23636a8",
@@ -29,6 +29,14 @@
     "manual": 1
   },
   "runs": [
+    {
+      "at": "2026-12-23T03:21:57.237Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    },
     {
       "at": "2026-12-23T03:20:54.747Z",
       "claimed": 0,
