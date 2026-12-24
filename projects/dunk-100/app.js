@@ -131,7 +131,7 @@ function checkin(){
   <label for="status">今天的执行情况</label><select id="status">${options.map(s=>`<option ${s===(old.status||'完成')?'selected':''}>${s}</option>`).join('')}</select>
   ${testing?`<div class="choice"><label>最好摸高（厘米）<input id="height" type="number" min="1" max="500" step="0.1" value="${esc(old.height||'')}" placeholder="选填"></label><label>主练起跳<select id="takeoff"><option value="onefoot">单脚</option><option value="twofoot" ${approach()==='twofoot'?'selected':''}>双脚</option></select></label></div>`:''}
   <label for="note">${testing?'测试成绩与感受':'训练记录（选填）'}</label><textarea id="note" maxlength="600" placeholder="${testing?'例如：单脚比双脚高，3 跳摸筐 1 次':'例如：完成两组，落地稳定'}">${esc(old.note||'')}</textarea>
-  <p class="sub">记录保存在当前浏览器，可在页底导出备份。</p><div class="dialog-actions"><button class="primary">保存打卡</button></div></form>`);
+  <p class="sub">记录先存本机，连接后自动同步。</p><div class="dialog-actions"><button class="primary">保存打卡</button></div></form>`);
   box.querySelector('form').onsubmit=e=>{
     e.preventDefault();
     const choice=box.querySelector('#takeoff');if(choice)put('takeoff',choice.value);
@@ -140,7 +140,7 @@ function checkin(){
   };
 }
 function manage(){
-  modal('管理打卡记录',`<div class="manage"><p>打卡保存在当前浏览器。换设备前导出文件，在新设备导入即可。导入会补齐当前设备缺少的记录。</p>
+  modal('管理打卡记录',`<div class="manage"><p>每台设备首次打开私人链接即可同步。可在页底查看状态或复制链接。导入会补齐当前设备缺少的记录。</p>
   <div>${btn('export','导出打卡备份')}</div><label>导入备份 <input id="import" type="file" accept=".json,application/json"></label>
   <p class="sub">当前记录 ${logged().length} 天</p></div>`);
   document.querySelector('#import').onchange=async e=>{
