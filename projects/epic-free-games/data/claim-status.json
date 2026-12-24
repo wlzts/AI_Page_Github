@@ -1,6 +1,6 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-24T00:30:31.511Z",
+  "generatedAt": "2026-12-24T21:19:55.394Z",
   "configured": true,
   "dryRun": false,
   "account": {
@@ -8,13 +8,13 @@
     "masked": "长***好"
   },
   "country": "CN",
-  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51473551273",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51668887242",
   "results": [
     {
-      "offerId": "86cc1add6fcb4338a3507126ecb8c12b",
-      "title": "Fortune Seller",
-      "endAt": "2026-12-24T16:00:00.000Z",
-      "storeUrl": "https://store.epicgames.com/zh-CN/p/fortune-seller-218103",
+      "offerId": "b515df1279a240a493e3841f3e6a0dc3",
+      "title": "Sea of Stars: Sunset Edition",
+      "endAt": "2026-12-25T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/sea-of-stars-sunset-edition-c9cf97",
       "status": "manual",
       "statusText": "需手动确认",
       "method": null,
@@ -29,6 +29,14 @@
     "manual": 1
   },
   "runs": [
+    {
+      "at": "2026-12-24T21:19:55.394Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    },
     {
       "at": "2026-12-24T00:30:31.511Z",
       "claimed": 0,
