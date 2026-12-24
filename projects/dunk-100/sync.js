@@ -276,6 +276,8 @@
         sync();
       };
       hookImport();
+      const note = host.querySelector('.manage > p:not(.sub)');
+      if (note) note.textContent = '打卡记录保存在本机，并通过下方「跨设备同步」在各设备间共用；导出/导入仍可作为离线备份。';
     }
     paint();
   }
