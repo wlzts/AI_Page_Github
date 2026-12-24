@@ -1,0 +1,9 @@
+{
+  "format": "airtime100-sync-v1",
+  "updatedAt": 0,
+  "takeoff": {
+    "value": null,
+    "updatedAt": 0
+  },
+  "records": {}
+}
