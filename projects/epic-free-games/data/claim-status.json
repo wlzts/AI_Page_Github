@@ -1,6 +1,6 @@
 {
   "site": "epic-free-games-claim",
-  "generatedAt": "2026-12-25T00:22:49.460Z",
+  "generatedAt": "2026-12-25T21:21:05.105Z",
   "configured": true,
   "dryRun": false,
   "account": {
@@ -8,13 +8,13 @@
     "masked": "长***好"
   },
   "country": "CN",
-  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51693334836",
+  "runUrl": "https://github.com/wlzts/AI_Page_Github/actions/runs/51849720411",
   "results": [
     {
-      "offerId": "b515df1279a240a493e3841f3e6a0dc3",
-      "title": "Sea of Stars: Sunset Edition",
-      "endAt": "2026-12-25T16:00:00.000Z",
-      "storeUrl": "https://store.epicgames.com/zh-CN/p/sea-of-stars-sunset-edition-c9cf97",
+      "offerId": "b147a2be906141109b85a94b5a8d54e0",
+      "title": "DEATHLOOP",
+      "endAt": "2026-12-26T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/zh-CN/p/deathloop",
       "status": "manual",
       "statusText": "需手动确认",
       "method": null,
@@ -29,6 +29,14 @@
     "manual": 1
   },
   "runs": [
+    {
+      "at": "2026-12-25T21:21:05.105Z",
+      "claimed": 0,
+      "owned": 0,
+      "failed": 0,
+      "manual": 1,
+      "titles": []
+    },
     {
       "at": "2026-12-25T00:22:49.460Z",
       "claimed": 0,
